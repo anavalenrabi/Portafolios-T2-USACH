@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación de Portafolios: Estudio de Casos T2 | Publicidad USACH</title>
+  <meta name="description" content="Programa interactivo de la Presentación de Portafolios de Estudio de Casos T2, Publicidad USACH, Facultad Tecnológica. Martes 12 de enero de 2027, Sala VIME." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            usach: {
+              navy: '#002F56',
+              deep: '#001E38',
+              blue: '#005696',
+              orange: '#EA7600',
+              amber: '#F59E0B',
+              light: '#F4F7FA',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .glass-nav {
+      background: rgba(0, 30, 56, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .hero-pattern {
+      background-color: #001E38;
+      background-image:
+        radial-gradient(at 15% 20%, rgba(234, 118, 0, 0.22) 0px, transparent 48%),
+        radial-gradient(at 85% 15%, rgba(0, 86, 150, 0.35) 0px, transparent 50%),
+        radial-gradient(at 50% 90%, rgba(0, 47, 86, 0.9) 0px, transparent 60%);
+    }
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px -12px rgba(0, 47, 86, 0.16);
+    }
+    /* Animación suave para modal y toast */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal {
+      animation: fadeInUp 0.24s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-usach-orange selection:text-white">
+
+  <!-- Barra de navegación superior -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-white/10 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-usach-orange rounded-lg p-1">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-usach-orange to-amber-500 flex items-center justify-center shadow-md font-black text-white text-sm tracking-tight">
+          T2
+        </div>
+        <div class="leading-tight hidden sm:block">
+          <div class="text-sm font-bold tracking-tight">Publicidad USACH</div>
+          <div class="text-[11px] text-slate-300 font-medium">Facultad Tecnológica</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium" aria-label="Navegación principal">
+        <a href="#cronograma" class="px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition">Programa</a>
+        <a href="#portafolios" class="px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition">Portafolios</a>
+        <a href="#como-llegar" class="px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition">Cómo Llegar</a>
+        <a href="#compartir" class="px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition">Compartir</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="btnDownloadICSHeader" type="button" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition focus:outline-none focus:ring-2 focus:ring-usach-orange">
+          <svg class="w-4 h-4 text-usach-amber" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          Agendar (.ics)
+        </button>
+        <button id="btnOpenShareHeader" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-usach-orange hover:bg-orange-600 text-white text-xs font-bold shadow-sm transition focus:outline-none focus:ring-2 focus:ring-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          Compartir
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / PORTADA INSTITUCIONAL -->
+    <section id="inicio" class="hero-pattern text-white relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none" aria-hidden="true" style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Texto principal -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wide text-amber-200">
+              <span class="w-2 h-2 rounded-full bg-usach-orange animate-pulse"></span>
+              Publicidad USACH · Facultad Tecnológica · Agenda 2030 y Cambio Social
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.1]">
+              Presentación de Portafolios:
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-usach-orange via-amber-400 to-amber-200">Estudio de Casos T2</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+              Encuentro académico abierto donde cuatro equipos presentan investigaciones aplicadas sobre desafíos sociales, ambientales y digitales contemporáneos en Chile.
+            </p>
+
+            <!-- Datos rápidos -->
+            <div class="grid sm:grid-cols-2 gap-3 pt-1 max-w-2xl">
+              <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white/10 border border-white/10">
+                <svg class="w-5 h-5 text-usach-amber shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <div>
+                  <div class="text-xs text-slate-300 uppercase tracking-wider font-semibold">Fecha y Horario</div>
+                  <div class="text-sm font-bold text-white">Martes 12 de enero de 2027</div>
+                  <div class="text-xs text-amber-200">Registro 15:00 · Inicio 15:30 · Cóctel 17:30</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white/10 border border-white/10">
+                <svg class="w-5 h-5 text-usach-amber shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <div>
+                  <div class="text-xs text-slate-300 uppercase tracking-wider font-semibold">Lugar</div>
+                  <div class="text-sm font-bold text-white">Sala VIME — USACH</div>
+                  <div class="text-xs text-slate-200">Alameda 3363, Estación Central</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#cronograma" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-usach-orange hover:bg-orange-600 text-white font-bold text-sm shadow-lg shadow-orange-950/30 transition focus:outline-none focus:ring-2 focus:ring-white">
+                Ver Programa
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </a>
+              <a href="#como-llegar" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition focus:outline-none focus:ring-2 focus:ring-usach-orange">
+                Cómo Llegar
+              </a>
+              <a href="#compartir" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-transparent hover:bg-white/10 text-slate-100 font-semibold text-sm border border-white/20 transition focus:outline-none focus:ring-2 focus:ring-usach-orange">
+                Compartir Evento
+              </a>
+            </div>
+          </div>
+
+          <!-- Tarjeta de Cuenta Regresiva -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-6 sm:p-7 shadow-2xl">
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <div>
+                  <h2 class="text-sm font-bold uppercase tracking-wider text-amber-300">Cuenta Regresiva</h2>
+                  <p class="text-xs text-slate-300 mt-0.5">Hacia el registro (15:00 hrs Chile)</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-[11px] font-semibold">
+                  Evento Confirmado
+                </span>
+              </div>
+
+              <div id="countdownGrid" class="grid grid-cols-4 gap-2.5 sm:gap-3 text-center" aria-live="polite">
+                <div class="rounded-xl bg-usach-deep/80 border border-white/10 py-3.5 px-2">
+                  <div id="cd-days" class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">--</div>
+                  <div class="text-[11px] text-slate-300 font-medium mt-1">Días</div>
+                </div>
+                <div class="rounded-xl bg-usach-deep/80 border border-white/10 py-3.5 px-2">
+                  <div id="cd-hours" class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">--</div>
+                  <div class="text-[11px] text-slate-300 font-medium mt-1">Horas</div>
+                </div>
+                <div class="rounded-xl bg-usach-deep/80 border border-white/10 py-3.5 px-2">
+                  <div id="cd-minutes" class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">--</div>
+                  <div class="text-[11px] text-slate-300 font-medium mt-1">Min</div>
+                </div>
+                <div class="rounded-xl bg-usach-deep/80 border border-white/10 py-3.5 px-2">
+                  <div id="cd-seconds" class="text-2xl sm:text-3xl font-extrabold text-usach-amber tabular-nums">--</div>
+                  <div class="text-[11px] text-slate-300 font-medium mt-1">Seg</div>
+                </div>
+              </div>
+
+              <p id="countdownMessage" class="hidden text-center text-sm font-semibold text-amber-200 mt-4"></p>
+
+              <div class="mt-6 pt-5 border-t border-white/15 flex flex-col sm:flex-row gap-2.5">
+                <button id="btnDownloadICS" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-usach-navy hover:bg-slate-100 font-bold text-xs transition shadow">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  Descargar Calendario (.ics)
+                </button>
+                <a href="#portafolios" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-usach-blue/80 hover:bg-usach-blue text-white font-semibold text-xs border border-white/15 transition">
+                  Ver los 4 Casos
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRONOGRAMA INTERACTIVO -->
+    <section id="cronograma" class="py-16 sm:py-20 bg-white border-b border-slate-200/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-usach-orange mb-2">Agenda Oficial</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-usach-navy tracking-tight">Cronograma del Encuentro</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-1.5">Martes 12 de enero de 2027 · Sala VIME, Universidad de Santiago de Chile.</p>
+          </div>
+
+          <!-- Filtros de etapa -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar cronograma por etapa">
+            <button type="button" data-timeline-filter="all" class="timeline-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-usach-navy text-white shadow-sm transition">
+              Todo
+            </button>
+            <button type="button" data-timeline-filter="registro" class="timeline-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Registro
+            </button>
+            <button type="button" data-timeline-filter="presentaciones" class="timeline-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Presentaciones
+            </button>
+            <button type="button" data-timeline-filter="coctel" class="timeline-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Cóctel
+            </button>
+          </div>
+        </div>
+
+        <div id="timelineList" class="relative space-y-5 before:content-[''] before:absolute before:left-[19px] sm:before:left-[110px] before:top-3 before:bottom-3 before:w-0.5 before:bg-slate-200">
+          <!-- Renderizado dinámico por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA DE PORTAFOLIOS / CASOS -->
+    <section id="portafolios" class="py-16 sm:py-20 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-usach-orange mb-2">Estudio de Casos T2</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-usach-navy tracking-tight">Portafolios y Equipos Expositores</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-1.5 max-w-2xl">
+              Haz clic en cualquier caso para explorar su enfoque, Objetivos de Desarrollo Sostenible (ODS), integrantes y registrar preguntas en vivo.
+            </p>
+          </div>
+
+          <!-- Filtros rápidos de casos -->
+          <div class="flex flex-wrap gap-2" aria-label="Filtrar portafolios por temática">
+            <button type="button" data-case-filter="all" class="case-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-usach-navy text-white shadow-sm transition">
+              Todos (4)
+            </button>
+            <button type="button" data-case-filter="sostenibilidad" class="case-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">
+              Sostenibilidad
+            </button>
+            <button type="button" data-case-filter="educacion" class="case-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">
+              Educación
+            </button>
+            <button type="button" data-case-filter="digital" class="case-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">
+              Salud Digital
+            </button>
+            <button type="button" data-case-filter="vivienda" class="case-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">
+              Vivienda
+            </button>
+          </div>
+        </div>
+
+        <div id="casesGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Renderizado dinámico por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO LLEGAR Y MAPA INTERACTIVO -->
+    <section id="como-llegar" class="py-16 sm:py-20 bg-white border-t border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-usach-orange mb-2">Ubicación y Acceso</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-usach-navy tracking-tight">Cómo Llegar a Sala VIME — USACH</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1.5">Av. Libertador Bernardo O'Higgins 3363, Estación Central, Santiago de Chile.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Indicaciones -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-usach-navy text-white flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-usach-navy text-sm">Dirección Exacta</h3>
+                    <p class="text-sm text-slate-600 mt-1">
+                      Sala VIME — Vicerrectoría de Vinculación con el Medio.<br />
+                      Av. Libertador Bernardo O'Higgins 3363, Estación Central, Santiago.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 font-black text-xs">
+                    L1
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-usach-navy text-sm">Transporte Público (Metro de Santiago)</h3>
+                    <ul class="text-sm text-slate-600 mt-1.5 space-y-1.5">
+                      <li>• <strong>Metro Universidad de Santiago (Línea 1):</strong> Acceso directo al campus USACH.</li>
+                      <li>• <strong>Metro Estación Central (Línea 1):</strong> A pocos minutos caminando por Alameda hacia el poniente.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botones de navegación -->
+            <div class="grid sm:grid-cols-2 gap-3">
+              <a href="https://www.google.com/maps/search/?api=1&query=-33.4495,-70.6828" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-usach-navy hover:bg-usach-deep text-white font-bold text-sm transition shadow-sm">
+                <svg class="w-4 h-4 text-usach-amber" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+                Abrir en Google Maps
+              </a>
+              <a href="https://waze.com/ul?ll=-33.4495,-70.6828&navigate=yes" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm transition shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                Ir con Waze
+              </a>
+            </div>
+          </div>
+
+          <!-- Mapa embebido OpenStreetMap -->
+          <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100 min-h-[340px] flex flex-col">
+            <iframe
+              title="Mapa de ubicación de Universidad de Santiago de Chile, Sala VIME"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-70.6908%2C-33.4535%2C-70.6748%2C-33.4455&amp;layer=mapnik&amp;marker=-33.4495%2C-70.6828"
+              class="w-full h-full min-h-[340px] border-0 flex-1"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+              <span>Coordenadas: -33.4495, -70.6828</span>
+              <a href="https://www.openstreetmap.org/?mlat=-33.4495&mlon=-70.6828#map=16/-33.4495/-70.6828" target="_blank" rel="noopener noreferrer" class="font-semibold text-usach-blue hover:underline">
+                Ampliar mapa
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN COMPARTIR EVENTO -->
+    <section id="compartir" class="py-16 sm:py-20 bg-usach-navy text-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300 mb-2">Difusión</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Comparte este Programa</h2>
+        <p class="text-sm sm:text-base text-slate-300 mt-2 max-w-2xl mx-auto">
+          Invita a docentes, estudiantes, familiares y organizaciones vinculadas a la Presentación de Portafolios de Estudio de Casos T2.
+        </p>
+
+        <!-- Campo opcional para enlace público real -->
+        <div class="mt-6 max-w-xl mx-auto text-left">
+          <label for="publicUrlInput" class="block text-xs font-semibold text-amber-200 mb-1.5">
+            Enlace público del evento (opcional)
+          </label>
+          <input
+            id="publicUrlInput"
+            type="url"
+            inputmode="url"
+            placeholder="https://tu-evento-usach.netlify.app o enlace de GitHub Pages / Linktree"
+            class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/25 text-white placeholder-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-usach-orange focus:border-usach-orange"
+          />
+          <p class="text-[11px] text-slate-300 mt-1.5">
+            Si lo dejas vacío, se compartirá la invitación completa en texto con fecha, horario, lugar, los 4 grupos y el enlace directo a Google Maps (sin enlaces rotos).
+          </p>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" id="btnNativeShare" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-usach-orange hover:bg-orange-600 text-white font-bold text-sm shadow-lg transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            Compartir (Nativo)
+          </button>
+
+          <button type="button" id="btnCopyLink" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-usach-navy hover:bg-slate-100 font-bold text-sm shadow transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Copiar invitación
+          </button>
+
+          <a id="shareWhatsApp" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">
+            WhatsApp
+          </a>
+          <a id="shareLinkedIn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-semibold text-sm transition">
+            LinkedIn
+          </a>
+          <a id="shareTwitter" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm border border-white/15 transition">
+            X / Twitter
+          </a>
+          <a id="shareEmail" href="#" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition">
+            Correo
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-usach-deep text-slate-400 py-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <strong class="text-white">Publicidad USACH</strong> · Facultad Tecnológica · Universidad de Santiago de Chile
+      </div>
+      <div>
+        Presentación de Portafolios: Estudio de Casos T2 · 12 de enero de 2027
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE DETALLE DEL CASO Y NOTAS EN VIVO -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto animate-modal border border-slate-200">
+      <div id="modalBanner" class="relative h-44 sm:h-52 w-full overflow-hidden rounded-t-2xl">
+        <!-- SVG dinámico -->
+        <button id="btnCloseModal" type="button" aria-label="Cerrar detalle del caso" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-slate-950/60 hover:bg-slate-950/80 text-white flex items-center justify-center transition focus:outline-none focus:ring-2 focus:ring-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="absolute bottom-3 left-4 flex flex-wrap gap-2" id="modalBadges"></div>
+      </div>
+
+      <div class="p-6 sm:p-7 space-y-6">
+        <div>
+          <div id="modalGroupLabel" class="text-xs font-bold uppercase tracking-wider text-usach-orange"></div>
+          <h3 id="modalTitle" class="text-2xl font-extrabold text-usach-navy mt-1"></h3>
+          <p id="modalDescription" class="text-sm sm:text-base text-slate-600 mt-2.5 leading-relaxed"></p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Integrantes</div>
+            <ul id="modalMembers" class="text-sm font-medium text-usach-navy space-y-1"></ul>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">Enfoque Agenda 2030</div>
+            <p id="modalOdsDetail" class="text-sm text-amber-950 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Notas / Preguntas en vivo (localStorage) -->
+        <div class="pt-4 border-t border-slate-200">
+          <h4 class="text-sm font-bold text-usach-navy flex items-center gap-2">
+            <svg class="w-4 h-4 text-usach-orange" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            Notas y Preguntas en Vivo (guardado local)
+          </h4>
+          <p class="text-xs text-slate-500 mt-1">Anota comentarios o preguntas para el equipo durante su presentación. Se guardan únicamente en este dispositivo.</p>
+
+          <form id="noteForm" class="mt-3 flex gap-2">
+            <input id="noteInput" type="text" placeholder="Escribe una pregunta o comentario..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-usach-orange focus:border-usach-orange" required />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-usach-navy hover:bg-usach-deep text-white text-xs font-bold transition shrink-0">
+              Guardar
+            </button>
+          </form>
+
+          <ul id="notesList" class="mt-3 space-y-2 max-h-40 overflow-y-auto"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-2xl border border-white/10" role="status" aria-live="polite">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATOS DEL PROGRAMA
+    // =========================================================================
+    const TIMELINE_DATA = [
+      {
+        id: 't1',
+        time: '15:00',
+        stage: 'registro',
+        stageLabel: 'Registro',
+        title: 'Registro y Acreditación de Asistentes',
+        desc: 'Recepción de estudiantes, docentes, invitadas e invitados en el acceso a Sala VIME.'
+      },
+      {
+        id: 't2',
+        time: '15:30',
+        stage: 'presentaciones',
+        stageLabel: 'Inicio',
+        title: 'Palabras de Inicio y Bienvenida',
+        desc: 'Apertura oficial del encuentro por parte de la coordinación de Estudio de Casos T2, Publicidad USACH.'
+      },
+      {
+        id: 't3',
+        time: '15:40 – 17:10',
+        stage: 'presentaciones',
+        stageLabel: 'Presentaciones',
+        title: 'Rondas de Presentación de los 4 Portafolios',
+        desc: 'Exposición de cada equipo (Residuos Textiles, Ausentismo Escolar, Apuestas Online y Campamentos) con espacio abierto de diálogo y preguntas.'
+      },
+      {
+        id: 't4',
+        time: '17:10',
+        stage: 'presentaciones',
+        stageLabel: 'Cierre',
+        title: 'Cierre y Síntesis',
+        desc: 'Reflexión colectiva sobre los aprendizajes, hallazgos territoriales y proyección hacia la Agenda 2030.'
+      },
+      {
+        id: 't5',
+        time: '17:30',
+        stage: 'coctel',
+        stageLabel: 'Cóctel',
+        title: 'Finalización y Cóctel de Camaradería',
+        desc: 'Espacio de encuentro informal para conversar con los equipos expositores y compartir impresiones.'
+      }
+    ];
+
+    const CASES_DATA = [
+      {
+        id: 'grupo-1',
+        groupNumber: 'Grupo 1',
+        category: 'sostenibilidad',
+        title: 'Residuos Textiles en Alto Hospicio',
+        members: ['Ariela Burgos', 'Maite Martínez', 'Javiera Navarro'],
+        odsTags: ['ODS 12', 'ODS 13'],
+        odsDetail: 'ODS 12 (Producción y consumo responsables) y ODS 13 (Acción por el clima), abordando la crisis textil en el desierto de Atacama y la sostenibilidad territorial.',
+        summary: 'Investigación sobre la acumulación de residuos textiles en el norte de Chile, sus impactos socioambientales y estrategias comunicacionales para el consumo responsable.',
+        svg: `
+          <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración alusiva a residuos textiles en el desierto de Atacama">
+            <defs>
+              <linearGradient id="g1bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#9A3412"/>
+                <stop offset="55%" stop-color="#D97706"/>
+                <stop offset="100%" stop-color="#FCD34D"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#g1bg)"/>
+            <circle cx="315" cy="58" r="30" fill="#FEF3C7" opacity="0.9"/>
+            <path d="M0 155 Q95 95 190 148 T400 135 L400 220 L0 220 Z" fill="#B45309" opacity="0.75"/>
+            <path d="M0 178 Q120 128 245 172 T400 160 L400 220 L0 220 Z" fill="#7C2D12"/>
+            <rect x="65" y="138" width="44" height="14" rx="4" transform="rotate(-12 65 138)" fill="#002F56" opacity="0.85"/>
+            <rect x="92" y="150" width="52" height="14" rx="4" transform="rotate(8 92 150)" fill="#F8FAFC" opacity="0.85"/>
+            <rect x="135" y="132" width="48" height="14" rx="4" transform="rotate(-6 135 132)" fill="#0EA5E9" opacity="0.85"/>
+            <path d="M250 155 C265 125, 305 125, 315 155" stroke="#ECFDF5" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="282" cy="145" r="18" fill="none" stroke="#ECFDF5" stroke-width="2.5" stroke-dasharray="6 4"/>
+          </svg>
+        `
+      },
+      {
+        id: 'grupo-2',
+        groupNumber: 'Grupo 2',
+        category: 'educacion',
+        title: 'Ausentismo Escolar Crónico',
+        members: ['Dubraska Castellanos', 'Yaneli Gutiérrez', 'Gabriel Garrido'],
+        odsTags: ['ODS 4', 'ODS 10'],
+        odsDetail: 'ODS 4 (Educación de calidad) y ODS 10 (Reducción de las desigualdades), con foco en trayectorias educativas y prevención de la exclusión escolar en Chile.',
+        summary: 'Estudio de caso sobre las barreras sociales y comunicacionales que inciden en el ausentismo escolar crónico y propuestas para fortalecer la equidad e inclusión.',
+        svg: `
+          <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración alusiva a educación, aula e inclusión escolar">
+            <defs>
+              <linearGradient id="g2bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#002F56"/>
+                <stop offset="100%" stop-color="#0284C7"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#g2bg)"/>
+            <circle cx="80" cy="60" r="65" fill="#38BDF8" opacity="0.16"/>
+            <circle cx="340" cy="180" r="80" fill="#F59E0B" opacity="0.18"/>
+            <rect x="95" y="70" width="95" height="90" rx="8" fill="#F8FAFC" opacity="0.95"/>
+            <rect x="195" y="70" width="95" height="90" rx="8" fill="#E2E8F0" opacity="0.95"/>
+            <rect x="112" y="92" width="60" height="7" rx="3" fill="#002F56" opacity="0.7"/>
+            <rect x="112" y="108" width="48" height="6" rx="3" fill="#64748B" opacity="0.6"/>
+            <rect x="112" y="122" width="55" height="6" rx="3" fill="#64748B" opacity="0.6"/>
+            <rect x="212" y="92" width="58" height="7" rx="3" fill="#EA7600"/>
+            <rect x="212" y="108" width="42" height="6" rx="3" fill="#64748B" opacity="0.6"/>
+            <path d="M180 165 L210 165" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="318" cy="68" r="18" fill="#F59E0B"/>
+            <path d="M312 68 L317 73 L326 62" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 'grupo-3',
+        groupNumber: 'Grupo 3',
+        category: 'digital',
+        title: 'Apuestas Online en Jóvenes',
+        members: ['Alonso Segura', 'Cristóbal Céspedes', 'Lukas Pereira', 'Vicente Sánchez'],
+        odsTags: ['ODS 3', 'ODS 16'],
+        odsDetail: 'ODS 3 (Salud y bienestar) y ODS 16 (Paz, justicia e instituciones sólidas), analizando salud digital, prevención de conductas de riesgo y regulación publicitaria.',
+        summary: 'Análisis del ecosistema digital de las apuestas en línea dirigidas a jóvenes, sus riesgos en salud mental y el desafío ético de la regulación publicitaria.',
+        svg: `
+          <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración alusiva a jóvenes, entornos digitales y prevención de apuestas online">
+            <defs>
+              <linearGradient id="g3bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1E1B4B"/>
+                <stop offset="100%" stop-color="#4338CA"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#g3bg)"/>
+            <circle cx="310" cy="60" r="70" fill="#EA7600" opacity="0.22"/>
+            <rect x="145" y="34" width="110" height="154" rx="18" fill="#0F172A" stroke="#94A3B8" stroke-width="3"/>
+            <rect x="157" y="54" width="86" height="106" rx="8" fill="#1E293B"/>
+            <path d="M200 78 L224 90 V112 C224 128 214 140 200 146 C186 140 176 128 176 112 V90 Z" fill="#F59E0B" opacity="0.9"/>
+            <path d="M191 112 L198 119 L211 104" stroke="#0F172A" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="200" cy="173" r="5" fill="#64748B"/>
+            <circle cx="88" cy="110" r="14" fill="#38BDF8" opacity="0.4"/>
+            <circle cx="312" cy="140" r="18" fill="#F43F5E" opacity="0.45"/>
+          </svg>
+        `
+      },
+      {
+        id: 'grupo-4',
+        groupNumber: 'Grupo 4',
+        category: 'vivienda',
+        title: 'Campamento y Derecho a la Vivienda',
+        members: ['Karen Ochoa', 'Tomás Andrade', 'Luis Llifuta', 'Alondra Zárate'],
+        odsTags: ['ODS 11', 'ODS 10'],
+        odsDetail: 'ODS 11 (Ciudades y comunidades sostenibles) y ODS 10 (Reducción de las desigualdades), enfocado en hábitat digno, campamentos en Chile y derecho a la ciudad.',
+        summary: 'Aproximación a la realidad de los campamentos en Chile desde el enfoque de derechos humanos, organización comunitaria y acceso a la vivienda digna.',
+        svg: `
+          <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración alusiva a vivienda digna, comunidad y ciudad">
+            <defs>
+              <linearGradient id="g4bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#064E3B"/>
+                <stop offset="100%" stop-color="#0D9488"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#g4bg)"/>
+            <circle cx="85" cy="58" r="24" fill="#FDE68A" opacity="0.85"/>
+            <path d="M55 170 L110 120 L165 170 Z" fill="#F8FAFC"/>
+            <rect x="72" y="168" width="76" height="52" fill="#E2E8F0"/>
+            <rect x="100" y="182" width="20" height="38" fill="#002F56"/>
+            <path d="M160 155 L225 98 L290 155 Z" fill="#EA7600"/>
+            <rect x="178" y="152" width="94" height="68" fill="#FFF7ED"/>
+            <rect x="212" y="176" width="26" height="44" fill="#002F56"/>
+            <rect x="192" y="166" width="14" height="14" rx="2" fill="#0EA5E9"/>
+            <rect x="244" y="166" width="14" height="14" rx="2" fill="#0EA5E9"/>
+            <path d="M280 175 L325 135 L370 175 Z" fill="#F8FAFC" opacity="0.9"/>
+            <rect x="295" y="173" width="60" height="47" fill="#CBD5E1"/>
+          </svg>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // COMPARTIR EVENTO (SOLUCIÓN ERROR 404 EN VISTAS PREVIAS TEMPORALES)
+    // =========================================================================
+    const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=-33.4495,-70.6828';
+
+    function isTemporaryUrl(url) {
+      if (!url) return true;
+      return /(googleusercontent\.com|^blob:|localhost|127\.0\.0\.1|^file:)/i.test(url);
+    }
+
+    function getValidPublicUrl() {
+      const input = document.getElementById('publicUrlInput');
+      const customUrl = input ? input.value.trim() : '';
+      if (customUrl && /^https?:\/\//i.test(customUrl) && !isTemporaryUrl(customUrl)) {
+        return customUrl;
+      }
+      if (!isTemporaryUrl(window.location.href)) {
+        return window.location.href;
+      }
+      return '';
+    }
+
+    function buildInvitationText(publicUrl) {
+      const lines = [
+        'Presentación de Portafolios: Estudio de Casos T2 (Publicidad USACH)',
+        'Fecha: Martes 12 de enero de 2027',
+        'Horario: Registro 15:00 hrs | Inicio 15:30 hrs | Finalización 17:30 hrs (incluye Cóctel)',
+        'Lugar: Sala VIME, Universidad de Santiago de Chile (Av. Libertador Bernardo O\'Higgins 3363, Estación Central, Santiago)',
+        '',
+        'Grupos Expositores:',
+        '• Grupo 1: Residuos Textiles en Alto Hospicio (Ariela Burgos, Maite Martínez, Javiera Navarro)',
+        '• Grupo 2: Ausentismo Escolar Crónico (Dubraska Castellanos, Yaneli Gutiérrez, Gabriel Garrido)',
+        '• Grupo 3: Apuestas Online en Jóvenes (Alonso Segura, Cristóbal Céspedes, Lukas Pereira, Vicente Sánchez)',
+        '• Grupo 4: Campamento y Derecho a la Vivienda (Karen Ochoa, Tomás Andrade, Luis Llifuta, Alondra Zárate)',
+        '',
+        `Cómo llegar (Google Maps): ${MAPS_URL}`
+      ];
+
+      if (publicUrl) {
+        lines.push('', `Programa interactivo: ${publicUrl}`);
+      }
+      return lines.join('\n');
+    }
+
+    function updateShareTargets() {
+      const publicUrl = getValidPublicUrl();
+      const invitationText = buildInvitationText(publicUrl);
+      const shortTwitterText = [
+        'Presentación de Portafolios: Estudio de Casos T2 (Publicidad USACH)',
+        'Martes 12 de enero de 2027 · 15:00 a 17:30 hrs (incluye Cóctel)',
+        'Sala VIME, USACH',
+        publicUrl ? `Programa: ${publicUrl}` : `Mapa: ${MAPS_URL}`
+      ].join('\n');
+
+      document.getElementById('shareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(invitationText)}`;
+      document.getElementById('shareLinkedIn').href = publicUrl
+        ? `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(publicUrl)}`
+        : `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(invitationText)}`;
+      document.getElementById('shareTwitter').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shortTwitterText)}`;
+      document.getElementById('shareEmail').href = `mailto:?subject=${encodeURIComponent('Presentación de Portafolios: Estudio de Casos T2 - Publicidad USACH')}&body=${encodeURIComponent(invitationText)}`;
+    }
+
+    function setupShareLinks() {
+      const input = document.getElementById('publicUrlInput');
+      if (input) {
+        input.addEventListener('input', updateShareTargets);
+      }
+      updateShareTargets();
+
+      const handleNativeShare = async () => {
+        const publicUrl = getValidPublicUrl();
+        const invitationText = buildInvitationText(publicUrl);
+        if (navigator.share) {
+          try {
+            const payload = {
+              title: 'Presentación de Portafolios: Estudio de Casos T2 | Publicidad USACH',
+              text: invitationText
+            };
+            if (publicUrl) {
+              payload.url = publicUrl;
+            }
+            await navigator.share(payload);
+          } catch (err) {
+            if (err.name !== 'AbortError') {
+              copyTextFallback(invitationText);
+              showToast('Invitación copiada al portapapeles');
+            }
+          }
+        } else {
+          copyTextFallback(invitationText);
+          showToast('Invitación copiada al portapapeles');
+        }
+      };
+
+      document.getElementById('btnNativeShare').addEventListener('click', handleNativeShare);
+      document.getElementById('btnOpenShareHeader').addEventListener('click', handleNativeShare);
+      document.getElementById('btnCopyLink').addEventListener('click', () => {
+        const publicUrl = getValidPublicUrl();
+        copyTextFallback(buildInvitationText(publicUrl));
+        showToast('Invitación completa copiada al portapapeles');
+      });
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Enlace copiado al portapapeles');
+      } catch (e) {
+        showToast('No se pudo copiar automáticamente');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // CUENTA REGRESIVA HACIA EL 12 DE ENERO DE 2027, 15:00 HRS (UTC-3 CHILE)
+    // =========================================================================
+    function updateCountdown() {
+      const target = new Date('2027-01-12T15:00:00-03:00').getTime();
+      const now = Date.now();
+      const diff = target - now;
+
+      const msgEl = document.getElementById('countdownMessage');
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-minutes').textContent = '00';
+        document.getElementById('cd-seconds').textContent = '00';
+        msgEl.textContent = '¡El evento ha comenzado o ya finalizó!';
+        msgEl.classList.remove('hidden');
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    // =========================================================================
+    // CRONOGRAMA INTERACTIVO
+    // =========================================================================
+    function getMarkedBlocks() {
+      try {
+        return JSON.parse(localStorage.getItem('t2_marked_blocks') || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function toggleMarkedBlock(id) {
+      const marked = getMarkedBlocks();
+      const idx = marked.indexOf(id);
+      if (idx === -1) {
+        marked.push(id);
+        showToast('Bloque marcado como destacado');
+      } else {
+        marked.splice(idx, 1);
+      }
+      localStorage.setItem('t2_marked_blocks', JSON.stringify(marked));
+      renderTimeline(currentTimelineFilter);
+    }
+
+    let currentTimelineFilter = 'all';
+    function renderTimeline(filter = 'all') {
+      currentTimelineFilter = filter;
+      const container = document.getElementById('timelineList');
+      const marked = getMarkedBlocks();
+      const items = filter === 'all' ? TIMELINE_DATA : TIMELINE_DATA.filter(i => i.stage === filter);
+
+      container.innerHTML = items.map(item => {
+        const isMarked = marked.includes(item.id);
+        return `
+          <div class="relative pl-12 sm:pl-36 group">
+            <div class="hidden sm:block absolute left-0 top-3.5 w-[96px] text-right text-xs font-extrabold text-usach-navy tabular-nums">
+              ${item.time}
+            </div>
+            <div class="absolute left-[11px] sm:left-[102px] top-4 w-4 h-4 rounded-full border-2 ${isMarked ? 'bg-usach-orange border-usach-orange ring-4 ring-orange-100' : 'bg-white border-usach-navy'} transition"></div>
+            <div class="p-5 rounded-2xl border ${isMarked ? 'bg-amber-50/70 border-usach-orange/50 shadow-md' : 'bg-slate-50 border-slate-200/80'} transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="sm:hidden text-xs font-extrabold text-usach-navy tabular-nums">${item.time}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-usach-navy/10 text-usach-navy">
+                    ${item.stageLabel}
+                  </span>
+                </div>
+                <h3 class="text-base font-bold text-usach-navy">${item.title}</h3>
+                <p class="text-sm text-slate-600 mt-1">${item.desc}</p>
+              </div>
+              <button
+                type="button"
+                onclick="toggleMarkedBlock('${item.id}')"
+                class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${isMarked ? 'bg-usach-orange text-white border-usach-orange' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}"
+                aria-pressed="${isMarked}"
+              >
+                ${isMarked ? '★ Destacado' : '☆ Marcar'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // GALERÍA DE PORTAFOLIOS Y MODAL
+    // =========================================================================
+    function renderCases(filter = 'all') {
+      const grid = document.getElementById('casesGrid');
+      const items = filter === 'all' ? CASES_DATA : CASES_DATA.filter(c => c.category === filter);
+
+      grid.innerHTML = items.map(c => `
+        <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm card-hover flex flex-col">
+          <div class="relative h-44 w-full overflow-hidden bg-slate-200">
+            ${c.svg}
+            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+              ${c.odsTags.map(tag => `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-950/75 text-white backdrop-blur-sm">${tag}</span>`).join('')}
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-usach-orange">${c.groupNumber}</span>
+            <h3 class="text-lg font-extrabold text-usach-navy mt-1 leading-snug">${c.title}</h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3 flex-1">${c.summary}</p>
+
+            <div class="mt-4 pt-3.5 border-t border-slate-100">
+              <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Integrantes</div>
+              <p class="text-xs font-medium text-slate-700 leading-relaxed">${c.members.join(' · ')}</p>
+            </div>
+
+            <button
+              type="button"
+              onclick="openCaseModal('${c.id}')"
+              class="mt-4 w-full py-2.5 px-4 rounded-xl bg-usach-navy hover:bg-usach-orange text-white text-xs font-bold transition shadow-sm focus:outline-none focus:ring-2 focus:ring-usach-orange"
+            >
+              Ver detalle y notas
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    let activeCaseId = null;
+    function getNotesForCase(caseId) {
+      try {
+        return JSON.parse(localStorage.getItem(`t2_notes_${caseId}`) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function renderNotes(caseId) {
+      const list = document.getElementById('notesList');
+      const notes = getNotesForCase(caseId);
+      if (notes.length === 0) {
+        list.innerHTML = `<li class="text-xs text-slate-400 italic py-2">Aún no hay preguntas o notas registradas para este equipo.</li>`;
+        return;
+      }
+      list.innerHTML = notes.map((note, idx) => `
+        <li class="flex items-start justify-between gap-2 p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
+          <span>${note.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>
+          <button type="button" onclick="deleteNote('${caseId}', ${idx})" class="text-slate-400 hover:text-red-600 font-bold px-1" aria-label="Eliminar nota">×</button>
+        </li>
+      `).join('');
+    }
+
+    function deleteNote(caseId, idx) {
+      const notes = getNotesForCase(caseId);
+      notes.splice(idx, 1);
+      localStorage.setItem(`t2_notes_${caseId}`, JSON.stringify(notes));
+      renderNotes(caseId);
+    }
+
+    function openCaseModal(caseId) {
+      const c = CASES_DATA.find(item => item.id === caseId);
+      if (!c) return;
+      activeCaseId = caseId;
+
+      const banner = document.getElementById('modalBanner');
+      const existingSvg = banner.querySelector('svg:not(#btnCloseModal svg)');
+      if (existingSvg) existingSvg.remove();
+      banner.insertAdjacentHTML('afterbegin', c.svg);
+
+      document.getElementById('modalBadges').innerHTML = c.odsTags
+        .map(tag => `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-950/75 text-white backdrop-blur-sm">${tag}</span>`)
+        .join('');
+      document.getElementById('modalGroupLabel').textContent = c.groupNumber;
+      document.getElementById('modalTitle').textContent = c.title;
+      document.getElementById('modalDescription').textContent = c.summary;
+      document.getElementById('modalOdsDetail').textContent = c.odsDetail;
+      document.getElementById('modalMembers').innerHTML = c.members.map(m => `<li>• ${m}</li>`).join('');
+
+      renderNotes(caseId);
+
+      const modal = document.getElementById('caseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseModal() {
+      const modal = document.getElementById('caseModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      activeCaseId = null;
+    }
+
+    // =========================================================================
+    // DESCARGA DE ARCHIVO .ICS (CALENDARIO)
+    // =========================================================================
+    function downloadICS() {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Publicidad USACH//Estudio de Casos T2//ES',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'UID:portafolios-t2-usach-20270112@usach.cl',
+        'DTSTAMP:20261229T120000Z',
+        'DTSTART:20270112T180000Z',
+        'DTEND:20270112T203000Z',
+        'SUMMARY:Presentación de Portafolios: Estudio de Casos T2 (Publicidad USACH)',
+        'DESCRIPTION:Presentación de los 4 portafolios de Estudio de Casos T2. Registro: 15:00 hrs. Inicio: 15:30 hrs. Finalización y Cóctel: 17:30 hrs.',
+        'LOCATION:Sala VIME - Universidad de Santiago de Chile, Av. Libertador Bernardo O\'Higgins 3363, Estación Central, Santiago',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Portafolios-Estudio-de-Casos-T2-USACH.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Archivo de calendario (.ics) descargado');
+    }
+
+    // =========================================================================
+    // COMPARTIR EVENTO
+    // =========================================================================
+    function setupShareLinks() {
+      const shareUrl = window.location.href;
+      const shareText = 'Te invito a la Presentación de Portafolios: Estudio de Casos T2 (Publicidad USACH). Martes 12 de enero de 2027, 15:00 hrs, Sala VIME - USACH.';
+
+      document.getElementById('shareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
+      document.getElementById('shareLinkedIn').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
+      document.getElementById('shareTwitter').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+      document.getElementById('shareEmail').href = `mailto:?subject=${encodeURIComponent('Presentación de Portafolios: Estudio de Casos T2 - USACH')}&body=${encodeURIComponent(shareText + '\n\n' + shareUrl)}`;
+
+      const handleNativeShare = async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: 'Presentación de Portafolios: Estudio de Casos T2 | Publicidad USACH',
+              text: shareText,
+              url: shareUrl
+            });
+          } catch (err) {
+            if (err.name !== 'AbortError') copyTextFallback(shareUrl);
+          }
+        } else {
+          copyTextFallback(shareUrl);
+        }
+      };
+
+      document.getElementById('btnNativeShare').addEventListener('click', handleNativeShare);
+      document.getElementById('btnOpenShareHeader').addEventListener('click', handleNativeShare);
+      document.getElementById('btnCopyLink').addEventListener('click', () => copyTextFallback(shareUrl));
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN
+    // =========================================================================
+    window.onload = function () {
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      renderTimeline('all');
+      renderCases('all');
+      setupShareLinks();
+
+      // Filtros de cronograma
+      document.querySelectorAll('.timeline-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.timeline-filter-btn').forEach(b => {
+            b.className = 'timeline-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+          });
+          btn.className = 'timeline-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-usach-navy text-white shadow-sm transition';
+          renderTimeline(btn.dataset.timelineFilter);
+        });
+      });
+
+      // Filtros de portafolios
+      document.querySelectorAll('.case-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.case-filter-btn').forEach(b => {
+            b.className = 'case-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition';
+          });
+          btn.className = 'case-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-usach-navy text-white shadow-sm transition';
+          renderCases(btn.dataset.caseFilter);
+        });
+      });
+
+      // Eventos de descarga .ics
+      document.getElementById('btnDownloadICS').addEventListener('click', downloadICS);
+      document.getElementById('btnDownloadICSHeader').addEventListener('click', downloadICS);
+
+      // Modal
+      document.getElementById('btnCloseModal').addEventListener('click', closeCaseModal);
+      document.getElementById('caseModal').addEventListener('click', (e) => {
+        if (e.target.id === 'caseModal') closeCaseModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeCaseModal();
+      });
+
+      // Formulario de notas en vivo
+      document.getElementById('noteForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!activeCaseId) return;
+        const input = document.getElementById('noteInput');
+        const text = input.value.trim();
+        if (!text) return;
+        const notes = getNotesForCase(activeCaseId);
+        notes.unshift(text);
+        localStorage.setItem(`t2_notes_${activeCaseId}`, JSON.stringify(notes));
+        input.value = '';
+        renderNotes(activeCaseId);
+        showToast('Pregunta o nota guardada');
+      });
+    };
+  </script>
+</body>
+</html>
